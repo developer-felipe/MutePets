@@ -2,7 +2,7 @@
 
 ![WoW Forever](https://img.shields.io/badge/WoW-Forever-c79c6e)
 ![Interface](https://img.shields.io/badge/interface-16001-blue)
-![Version](https://img.shields.io/badge/version-0.3.0-brightgreen)
+![Version](https://img.shields.io/badge/version-0.3.1-brightgreen)
 
 MutePets silencia los sonidos de los pets en WoW Forever (brujo y cazador): todos a la vez, o solo los que elijas, e incluso solo ciertos tipos de sonido (ataques, heridas, voces...). Pensado para quien no quiere oír al Diablillo, al Abisario o al Guardia vil durante horas.
 

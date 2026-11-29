@@ -2,7 +2,7 @@
 
 ![WoW Forever](https://img.shields.io/badge/WoW-Forever-c79c6e)
 ![Interface](https://img.shields.io/badge/interface-16001-blue)
-![Version](https://img.shields.io/badge/version-0.3.0-brightgreen)
+![Version](https://img.shields.io/badge/version-0.3.1-brightgreen)
 
 MutePets mutes pet sounds in WoW Forever (warlock and hunter): all of them at once, only the pets you pick, or even just certain sound types (attacks, wounds, voices...). Made for anyone who doesn't want to hear the Imp, Voidwalker or Felguard for hours.
 

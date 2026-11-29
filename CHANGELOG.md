@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.3.1] - 11-28-2026
+### Fixed
+- Cat: the Tiger and Tiger Cub sounds were missing, so their attacks and idle yawn/stretch were never muted.
+- Cat footsteps are now listed under "Movement".
+- The saved mutes are applied again once the world has loaded (and a few seconds later), to make sure they are active after logging in.
+
+### Changed
+- Options panel header: one-line description under the title, and the language selector moved to the top right, level with the title, using the same dropdown style as Blizzard's own menus.
+
 ## [0.3.0] - 11-11-2026
 ### Added
 - Spider hunter pet.

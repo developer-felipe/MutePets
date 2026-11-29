@@ -364,7 +364,7 @@ local function BuildPanel()
     title:SetPoint("TOPLEFT", 16, -16)
     title:SetText(L.TITLE)
     local sub = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-    sub:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -6)
+    sub:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -12)
     sub:SetPoint("RIGHT", panel, "RIGHT", -24, 0)
     sub:SetJustifyH("LEFT")
     sub:SetWordWrap(true)
@@ -379,19 +379,14 @@ local function BuildPanel()
         if c.code == nil then return current == nil end
         return current ~= nil and ns.LOCALES[current] == ns.LOCALES[c.code]
     end
-    local function CurrentName()
-        for _, c in ipairs(choices) do if IsCurrent(c) then return c.name end end
-        return L.LANG_AUTO
-    end
 
+    -- Selector at the top right, level with the title, label on its left
     local langLabel = panel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-    langLabel:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -170, -78)
     langLabel:SetText(L.LANGUAGE)
-
-    local dd = CreateFrame("Frame", "MutePetsLangDropdown", panel, "UIDropDownMenuTemplate")
-    dd:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -4, -70)
-    UIDropDownMenu_SetWidth(dd, 120)
-    UIDropDownMenu_SetText(dd, CurrentName())
+    local dd = CreateFrame("DropdownButton", nil, panel, "WowStyle1DropdownTemplate")
+    dd:SetWidth(130)
+    dd:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -16, -14)
+    langLabel:SetPoint("RIGHT", dd, "LEFT", -8, 0)
     -- Switch language live (no ReloadUI): retranslate the texts and rebuild the rows
     local function ApplyLanguage(code)
         db.lang = code
@@ -401,7 +396,7 @@ local function BuildPanel()
         sub:SetText(L.SUBTITLE)
         langLabel:SetText(L.LANGUAGE)
         choices[1].name = L.LANG_AUTO
-        UIDropDownMenu_SetText(dd, CurrentName())
+        dd:GenerateMenu()
         if rows.master then
             local scroll = content:GetParent()
             content:Hide()
@@ -414,22 +409,16 @@ local function BuildPanel()
             Refresh()
         end
     end
-    UIDropDownMenu_Initialize(dd, function()
+    dd:SetupMenu(function(_, root)
         for _, c in ipairs(choices) do
-            local info = UIDropDownMenu_CreateInfo()
-            info.text = c.name
-            info.checked = IsCurrent(c)
-            info.minWidth = 120 -- same width as the select button
-            info.func = function()
-                CloseDropDownMenus()
-                if not IsCurrent(c) then ApplyLanguage(c.code) end
-            end
-            UIDropDownMenu_AddButton(info)
+            root:CreateRadio(c.name,
+                function() return IsCurrent(c) end,
+                function() if not IsCurrent(c) then ApplyLanguage(c.code) end end)
         end
     end)
 
     local scroll = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate")
-    scroll:SetPoint("TOPLEFT", 16, -104)
+    scroll:SetPoint("TOPLEFT", 16, -84)
     scroll:SetPoint("BOTTOMRIGHT", -36, 16)
     content = CreateFrame("Frame", nil, scroll)
     content:SetSize(560, 600)
@@ -458,14 +447,25 @@ end
 ---------------------------------------------------------------- init
 local f = CreateFrame("Frame")
 f:RegisterEvent("PLAYER_LOGIN")
-f:SetScript("OnEvent", function()
-    MutePetsDB = MutePetsDB or {}
-    MutePetsDB.muted = MutePetsDB.muted or {}
-    db = MutePetsDB
-    -- Language: the one saved with /mp lang, otherwise the game client language
-    ns.SetLocale(ns.ResolveLocale(db.lang) or GetLocale())
-    ApplyAll()
-    BuildPanel()
+f:RegisterEvent("PLAYER_ENTERING_WORLD")
+local reapplied = false
+f:SetScript("OnEvent", function(_, event)
+    if event == "PLAYER_LOGIN" then
+        MutePetsDB = MutePetsDB or {}
+        MutePetsDB.muted = MutePetsDB.muted or {}
+        db = MutePetsDB
+        -- Language: the one saved with /mp lang, otherwise the game client language
+        ns.SetLocale(ns.ResolveLocale(db.lang) or GetLocale())
+        ApplyAll()
+        BuildPanel()
+    elseif db and not reapplied then
+        -- First time the world is up: apply the saved mutes again (and once more a
+        -- few seconds later), in case the client dropped the calls made at login.
+        reapplied = true
+        local function Reapply() wipe(applied) ApplyAll() end
+        Reapply()
+        C_Timer.After(5, Reapply)
+    end
 end)
 
 SLASH_MUTEPETS1 = "/mp"

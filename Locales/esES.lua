@@ -3,13 +3,13 @@ local _, ns = ...
 -- Spanish (Spain and Latin America share this file).
 ns.RegisterLocale({ "esES", "esMX" }, {
     LANG_NAME = "Español",
-    LANGUAGE = "Idioma:",
+    LANGUAGE = "Idioma",
     LANG_AUTO = "Auto",
     DEV_TIP_PLAY = "Reproducir el siguiente sonido (su fileID se registra en el chat)",
     DEV_TIP_RESET = "Clic derecho: empezar de nuevo",
     DEV_RESET = "lista de sonidos reiniciada",
     DEV_WRAPPED = "ya se reprodujeron todos los sonidos de esta categoría, se empieza de nuevo",
-    SUBTITLE = "Marca un pet para silenciarlo. Haz clic en su nombre para ver el desglose por tipo de sonido y escuchar cada sonido con el botón de reproducción.",
+    SUBTITLE = "Silencia los sonidos de los pets de brujo y cazador, por pet o por tipo de sonido.",
     MUTE_ALL = "Silenciar TODOS los pets",
     MUTED = "silenciado",
     PARTIAL = "parcial",
