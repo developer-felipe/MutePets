@@ -2,7 +2,7 @@
 
 ![WoW Forever](https://img.shields.io/badge/WoW-Forever-c79c6e)
 ![Interface](https://img.shields.io/badge/interface-16001-blue)
-![Version](https://img.shields.io/badge/version-0.3.1-brightgreen)
+![Version](https://img.shields.io/badge/version-0.4.1-brightgreen)
 
 MutePets mutes pet sounds in WoW Forever (warlock and hunter): all of them at once, only the pets you pick, or even just certain sound types (attacks, wounds, voices...). Made for anyone who doesn't want to hear the Imp, Voidwalker or Felguard for hours.
 
@@ -52,13 +52,13 @@ World of Warcraft/_forever_/Interface/AddOns/MutePets/
 
 | Command              | Description                  |
 |----------------------|------------------------------|
-| `/mp` or `/mutepets` | Open the options panel       |
+| `/mp` or `/mutepets` | Open the MutePets window     |
 | `/mp on`             | Mute all pets                |
 | `/mp off`            | Unmute all pets              |
 | `/mp lang <code>`   | Force a language, for example `/mp lang en` or `/mp lang es` (reloads the UI) |
 | `/mp lang auto`    | Follow the game language again (reloads the UI) |
 
-The panel is also available under Options > AddOns > MutePets.
+Options > AddOns > MutePets has a button that opens the same window.
 
 ## Information
 - It uses `MuteSoundFile`, so the sound is muted across the whole game. Enemies that share the same sound file (for example a hostile Imp) will also go quiet.

@@ -16,6 +16,10 @@ ns.RegisterLocale("xxXX", {
     DEV_WRAPPED = "every sound of this category has been played, starting over",
     SUBTITLE = "Mute the sounds of warlock and hunter pets, by pet or by sound type.",
     MUTE_ALL = "Mute ALL pets",
+    MUTE_CLASS = "Mute all %s pets", -- %s is the class name
+    SEARCH = "Search",
+    RESULTS = "Results",
+    OPEN_WINDOW = "Open MutePets",
     MUTED = "muted",
     PARTIAL = "partial",
     ALL_MUTED = "all pets muted",

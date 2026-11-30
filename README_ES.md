@@ -2,7 +2,7 @@
 
 ![WoW Forever](https://img.shields.io/badge/WoW-Forever-c79c6e)
 ![Interface](https://img.shields.io/badge/interface-16001-blue)
-![Version](https://img.shields.io/badge/version-0.3.1-brightgreen)
+![Version](https://img.shields.io/badge/version-0.4.1-brightgreen)
 
 MutePets silencia los sonidos de los pets en WoW Forever (brujo y cazador): todos a la vez, o solo los que elijas, e incluso solo ciertos tipos de sonido (ataques, heridas, voces...). Pensado para quien no quiere oír al Diablillo, al Abisario o al Guardia vil durante horas.
 
@@ -52,13 +52,13 @@ World of Warcraft/_forever_/Interface/AddOns/MutePets/
 
 | Command              | Description                                   |
 |----------------------|-----------------------------------------------|
-| `/mp` or `/mutepets` | Abre el panel de opciones                     |
+| `/mp` or `/mutepets` | Abre la ventana de MutePets                   |
 | `/mp on`             | Silencia todos los pets                       |
 | `/mp off`            | Reactiva todos los pets                       |
 | `/mp lang <código>` | Fuerza un idioma, por ejemplo `/mp lang en` o `/mp lang es` (recarga la interfaz) |
 | `/mp lang auto`    | Vuelve al idioma del juego (recarga la interfaz) |
 
-El panel también está en Opciones > AddOns > MutePets.
+En Opciones > AddOns > MutePets hay un botón que abre la misma ventana.
 
 ## Information
 - Usa `MuteSoundFile`, así que el sonido se silencia en todo el juego. Los enemigos que compartan el mismo archivo (por ejemplo un Imp hostil) también dejarán de oírse.

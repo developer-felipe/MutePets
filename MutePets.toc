@@ -1,15 +1,18 @@
 ## Interface: 16001
 ## Title: MutePets
-## Notes: Mutes pet sounds (warlock, hunter) by pet and by sound type. Options in Options > AddOns > MutePets.
-## Notes-esES: Silencia los sonidos de los pets (brujo, cazador) por tipo de pet y de sonido. Opciones en Opciones > AddOns > MutePets.
-## Notes-esMX: Silencia los sonidos de los pets (brujo, cazador) por tipo de pet y de sonido. Opciones en Opciones > AddOns > MutePets.
+## Notes: Mutes pet sounds (warlock, hunter) by pet and by sound type. Options in Options > AddOns > MutePets, or /mp.
+## Notes-esES: Silencia los sonidos de los pets (brujo, cazador) por tipo de pet y de sonido. Opciones en Opciones > AddOns > MutePets, o /mp.
+## Notes-esMX: Silencia los sonidos de los pets (brujo, cazador) por tipo de pet y de sonido. Opciones en Opciones > AddOns > MutePets, o /mp.
 ## Author: Felipe
-## Version: 0.3.1
+## Version: 0.4.1
 ## IconTexture: Interface/AddOns/MutePets/icon.png
 ## SavedVariables: MutePetsDB
 
+Libs\VPBUI\VPBUI.lua
+Libs\VPBUI\Settings.lua
 Locales/Core.lua
 Locales/enUS.lua
 Locales/esES.lua
 Data.lua
 MutePets.lua
+UI.lua

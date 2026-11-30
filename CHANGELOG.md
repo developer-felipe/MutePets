@@ -2,7 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
-## [0.3.1] - 11-28-2026
+## [0.4.1] - 11-29-2026
+### Changed
+- New options window, opened with `/mp`: a collapsible band per class (its switch mutes the whole class), a row per pet, the sound types in two columns with their play button, and the "Mute ALL pets" switch at the top. New dark look, with the version and the language selector in the header.
+- Options > AddOns > MutePets now holds a button that opens the window.
+
+## [0.4.0] - 11-29-2026
 ### Fixed
 - Cat: the Tiger and Tiger Cub sounds were missing, so their attacks and idle yawn/stretch were never muted.
 - Cat footsteps are now listed under "Movement".
